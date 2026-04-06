@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fescue's Edge Golf Club | Scotland, Ontario</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- SVG Grain Texture Filter -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none; position:absolute;">
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="overlay" result="blend"/>
+      <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </svg>
+
+  <style>
+    :root {
+      --red: #C8102E;
+      --red-dark: #9E0B23;
+      --red-mid: #A30D24;
+      --red-light: #F8E8EB;
+      --white: #FFFFFF;
+      --off-white: #F9F9F9;
+      --gray-50: #FAFAFA;
+      --gray-100: #F2F2F2;
+      --gray-200: #E4E4E4;
+      --gray-400: #A0A0A0;
+      --gray-500: #707070;
+      --gray-700: #3D3D3D;
+      --dark: #0F0F0F;
+
+      /* Depth system */
+      --shadow-base: 0 1px 2px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.05);
+      --shadow-elevated: 0 2px 4px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.08), 0 14px 28px rgba(0,0,0,0.04);
+      --shadow-floating: 0 4px 8px rgba(0,0,0,0.08), 0 12px 28px rgba(0,0,0,0.12), 0 24px 48px rgba(0,0,0,0.06);
+      --shadow-red: 0 2px 4px rgba(200,16,46,0.08), 0 8px 20px rgba(200,16,46,0.12), 0 20px 36px rgba(200,16,46,0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up-delay-1 { transition-delay: 0.08s; }
+    .fade-up-delay-2 { transition-delay: 0.16s; }
+    .fade-up-delay-3 { transition-delay: 0.24s; }
+    .fade-up-delay-4 { transition-delay: 0.32s; }
+    .fade-up-delay-5 { transition-delay: 0.40s; }
+
+    /* ── ANNOUNCE BAR ── */
+    .announce-bar {
+      background: var(--dark);
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      padding: 9px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .announce-bar strong { color: #FFD560; }
+    .announce-bar a {
+      color: #FFD560;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--white);
+      border-bottom: 3px solid var(--red);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--red);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: opacity 0.15s;
+    }
+    .nav-logo:hover { opacity: 0.82; }
+    .nav-logo:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 3px; }
+    .nav-logo span { color: var(--dark); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-700);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 11px;
+      border-radius: 5px;
+      transition: color 0.15s, background 0.15s;
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--red); background: var(--red-light); }
+    .nav-links a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .nav-links a.active { color: var(--red); font-weight: 600; }
+    .nav-links a.active::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: var(--red);
+      position: absolute;
+      bottom: -2px;
+      left: 11px;
+      right: 11px;
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      background: var(--red) !important;
+      color: var(--white) !important;
+      font-weight: 600 !important;
+      padding: 9px 17px !important;
+      border-radius: 6px !important;
+      margin-left: 6px;
+      box-shadow: var(--shadow-base) !important;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s !important;
+    }
+    .nav-cta:hover {
+      background: var(--red-dark) !important;
+      color: var(--white) !important;
+      transform: translateY(-1px) !important;
+      box-shadow: var(--shadow-red) !important;
+    }
+    .nav-cta:active { transform: translateY(0) !important; }
+    .nav-cta:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--dark);
+      border-radius: 5px;
+      transition: background 0.15s;
+    }
+    .hamburger:hover { background: var(--gray-100); }
+    .hamburger:focus-visible { outline: 2px solid var(--red); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      padding: 10px 24px 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+    }
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--gray-700);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--gray-100);
+      display: block;
+      transition: color 0.15s;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--red); }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu.open { display: flex; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 72px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 15% 60%, rgba(200,16,46,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 20%, rgba(0,0,0,0.35) 0%, transparent 50%),
+        linear-gradient(160deg, rgba(0,0,0,0.54) 0%, rgba(0,0,0,0.40) 100%),
+        url('https://placehold.co/1600x900/1a4d20/1a4d20') center/cover no-repeat;
+    }
+
+    /* Grain texture overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      opacity: 0.35;
+      mix-blend-mode: overlay;
+    }
+
+    .hero > div { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 3px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(200,16,46,0.4);
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6.5vw, 68px);
+      font-weight: 700;
+      color: white;
+      margin: 0 0 18px;
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 17.5px;
+      color: rgba(255,255,255,0.88);
+      margin: 0 auto 36px;
+      max-width: 500px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: var(--shadow-base);
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    }
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-red);
+    }
+    .btn-primary:active { transform: translateY(0); box-shadow: var(--shadow-base); }
+    .btn-primary:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+    .btn-secondary {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.45);
+      backdrop-filter: blur(6px);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.7); }
+    .btn-secondary:active { background: rgba(255,255,255,0.08); }
+    .btn-secondary:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--gray-700);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1.5px solid var(--gray-200);
+      transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); box-shadow: var(--shadow-base); }
+    .btn-outline:active { background: var(--red-light); }
+    .btn-outline:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+    /* ── STATS BAR ── */
+    .stats-bar { background: var(--red); color: white; }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      text-align: center;
+      padding: 0 16px;
+      border-right: 1px solid rgba(255,255,255,0.22);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .stat-label { font-size: 12.5px; opacity: 0.88; font-weight: 500; letter-spacing: 0.02em; }
+
+    @media (max-width: 640px) {
+      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 20px 0; }
+      .stat-item:nth-child(2), .stat-item:nth-child(4) { border-right: none; }
+      .stat-item:nth-child(1), .stat-item:nth-child(2) {
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        padding-bottom: 20px;
+      }
+    }
+
+    /* ── SEASON STRIP ── */
+    .season-strip {
+      background: var(--off-white);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .season-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .season-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--gray-700);
+      font-weight: 500;
+    }
+    .season-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22a558;
+      flex-shrink: 0;
+    }
+    .season-dot.yellow { background: #f59e0b; }
+
+    /* ── LAYOUT ── */
+    .section { max-width: 1200px; margin: 0 auto; padding: 68px 24px; }
+    .section-sm { max-width: 1200px; margin: 0 auto; padding: 52px 24px; }
+    .gray-bg { background: var(--gray-100); }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-size: clamp(27px, 4vw, 42px);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      color: var(--dark);
+      line-height: 1.08;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--gray-500);
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 0 40px;
+    }
+
+    /* ── TWO-COL ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      .two-col { grid-template-columns: 1fr; gap: 32px; }
+      .img-side { order: -1; }
+    }
+
+    .img-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-elevated);
+    }
+    .img-wrap img {
+      width: 100%; height: 380px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .img-wrap:hover img { transform: scale(1.03); }
+    /* Gradient overlay */
+    .img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.28) 0%, transparent 55%),
+                  linear-gradient(to right, rgba(200,16,46,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── CHECKLIST ── */
+    .checklist { list-style: none; padding: 0; margin: 0; }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+      font-size: 14.5px;
+      color: var(--gray-700);
+      border-bottom: 1px solid var(--gray-200);
+      line-height: 1.5;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li::before {
+      content: '✓';
+      color: var(--red);
+      font-weight: 700;
+      font-size: 12px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      background: var(--red-light);
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .services-grid { grid-template-columns: 1fr; } }
+
+    .service-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 26px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      box-shadow: var(--shadow-base);
+      transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+    }
+    .service-card:hover {
+      border-color: var(--red);
+      box-shadow: var(--shadow-red);
+      transform: translateY(-3px);
+    }
+    .service-card:active { transform: translateY(-1px); }
+    .service-card:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+    .service-icon {
+      width: 44px; height: 44px;
+      background: var(--red-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+    .service-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 7px;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+    .service-card p {
+      font-size: 13.5px;
+      color: var(--gray-500);
+      line-height: 1.62;
+      margin: 0;
+    }
+
+    /* ── RATES ── */
+    .rates-wrap {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--gray-200);
+      box-shadow: var(--shadow-elevated);
+    }
+    .rates-tabs {
+      display: flex;
+      background: var(--gray-50);
+      border-bottom: 1.5px solid var(--gray-200);
+    }
+    .rate-tab {
+      padding: 14px 24px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--gray-500);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1.5px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .rate-tab:hover { color: var(--red); }
+    .rate-tab:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+    .rate-tab.active { color: var(--red); border-bottom-color: var(--red); }
+
+    .rate-panel { display: none; }
+    .rate-panel.active { display: block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    thead th {
+      background: var(--red);
+      color: white;
+      font-family: 'Oswald', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 13px 20px;
+      text-align: left;
+    }
+    thead th:not(:first-child) { text-align: center; }
+    tbody tr { transition: background 0.1s; }
+    tbody tr:nth-child(even) { background: var(--gray-50); }
+    tbody tr:hover { background: var(--red-light); }
+    tbody td {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--gray-200);
+      color: var(--gray-700);
+    }
+    tbody td:not(:first-child) {
+      text-align: center;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .rates-note {
+      padding: 13px 20px;
+      font-size: 13px;
+      color: var(--gray-400);
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* ── MEMBERSHIP CARDS ── */
+    .membership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .membership-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .membership-grid { grid-template-columns: 1fr; } }
+
+    .membership-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: var(--shadow-base);
+      position: relative;
+      transition: box-shadow 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .membership-card:hover {
+      box-shadow: var(--shadow-elevated);
+      transform: translateY(-2px);
+    }
+    .membership-card.featured {
+      border-color: var(--red);
+      box-shadow: var(--shadow-red);
+    }
+    .membership-card.featured:hover { box-shadow: 0 4px 8px rgba(200,16,46,0.12), 0 16px 36px rgba(200,16,46,0.18), 0 28px 52px rgba(200,16,46,0.08); }
+    .membership-card.featured::before {
+      content: 'POPULAR';
+      position: absolute;
+      top: -13px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: white;
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      border-radius: 3px;
+      box-shadow: 0 2px 8px rgba(200,16,46,0.35);
+    }
+    .membership-card h3 {
+      font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--gray-700); margin: 0 0 8px;
+    }
+    .membership-price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 40px; font-weight: 700;
+      color: var(--dark); line-height: 1;
+      margin-bottom: 4px;
+    }
+    .membership-price sup { font-size: 20px; vertical-align: top; margin-top: 7px; }
+    .membership-desc { font-size: 13px; color: var(--gray-400); margin-bottom: 16px; }
+    .membership-divider { border: none; border-top: 1px solid var(--gray-200); margin: 16px 0; }
+
+    /* ── ALERT CARD ── */
+    .alert-card {
+      background: var(--red-light);
+      border-left: 4px solid var(--red);
+      border-radius: 0 8px 8px 0;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: var(--gray-700);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-base);
+    }
+    .alert-card strong { color: var(--red); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .testimonial-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .testimonial-grid { grid-template-columns: 1fr; } }
+
+    .testimonial-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: var(--shadow-base);
+      transition: box-shadow 0.18s, transform 0.18s;
+    }
+    .testimonial-card:hover { box-shadow: var(--shadow-elevated); transform: translateY(-2px); }
+
+    .stars { color: #F59E0B; font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
+    .testimonial-text {
+      font-size: 14.5px; color: var(--gray-700);
+      line-height: 1.68; margin: 0 0 16px;
+      font-style: italic;
+    }
+    .testimonial-text::before { content: '"'; color: var(--red); font-size: 20px; font-style: normal; }
+    .testimonial-text::after { content: '"'; color: var(--red); font-size: 20px; font-style: normal; }
+    .testimonial-author { font-size: 13px; font-weight: 600; color: var(--dark); }
+    .testimonial-role { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+    /* ── LEAGUES ── */
+    .league-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 600px) { .league-grid { grid-template-columns: 1fr; } }
+
+    .league-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 24px 26px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-base);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .league-card:hover { border-color: var(--red); box-shadow: var(--shadow-elevated); }
+    .league-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px; font-weight: 700;
+      color: var(--red); line-height: 1;
+      flex-shrink: 0; min-width: 32px;
+    }
+    .league-card h4 { font-size: 16px; margin: 0 0 5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .league-card p { font-size: 13.5px; color: var(--gray-500); line-height: 1.6; margin: 0; }
+
+    /* ── TOURNAMENT CTA BANNER ── */
+    .tournament-banner {
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(200,16,46,0.18) 0%, transparent 60%),
+        var(--dark);
+      border-radius: 12px;
+      padding: 44px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-floating);
+    }
+    .tournament-banner h2 { color: white; margin: 0 0 8px; font-size: 32px; }
+    .tournament-banner p { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.6; max-width: 480px; margin: 0; }
+    @media (max-width: 640px) { .tournament-banner { padding: 32px 24px; } }
+
+    /* ── CAMP SECTION ── */
+    .camp-dates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 600px) { .camp-dates { grid-template-columns: 1fr; } }
+
+    .camp-date-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-base);
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .camp-date-card:hover { border-color: var(--red); box-shadow: var(--shadow-red); transform: translateY(-2px); }
+    .camp-month { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+    .camp-date-num { font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 700; color: var(--dark); line-height: 1.1; }
+    .camp-year { font-size: 13px; color: var(--gray-400); margin-top: 2px; }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--dark); color: white; }
+    .contact-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 64px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+    }
+    @media (max-width: 768px) { .contact-inner { grid-template-columns: 1fr; gap: 40px; } }
+
+    .contact-info h2 { font-size: 34px; font-weight: 700; text-transform: uppercase; margin: 0 0 28px; color: white; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+    .contact-icon {
+      width: 38px; height: 38px;
+      background: var(--red);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0; margin-top: 1px;
+      box-shadow: 0 2px 8px rgba(200,16,46,0.4);
+    }
+    .contact-item-text { font-size: 14px; line-height: 1.62; color: rgba(255,255,255,0.75); }
+    .contact-item-text strong { display: block; color: white; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+    .contact-item-text a { color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.15s; }
+    .contact-item-text a:hover { color: white; }
+    .contact-item-text a:focus-visible { outline: 1px solid white; outline-offset: 2px; }
+
+    .contact-map { border-radius: 10px; overflow: hidden; height: 340px; box-shadow: var(--shadow-elevated); }
+    .contact-map iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── FOOTER ── */
+    .footer-main {
+      background: #080808;
+      padding: 36px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 700px) { .footer-inner { grid-template-columns: 1fr; gap: 28px; } }
+
+    .footer-brand { color: rgba(255,255,255,0.9); }
+    .footer-logo { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; color: var(--red); margin-bottom: 10px; }
+    .footer-brand p { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.65; margin: 0 0 16px; max-width: 240px; }
+    .footer-col h5 { font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin: 0 0 14px; }
+    .footer-col a { display: block; font-size: 13.5px; color: rgba(255,255,255,0.6); text-decoration: none; padding: 5px 0; transition: color 0.15s; }
+    .footer-col a:hover { color: white; }
+    .footer-col a:focus-visible { outline: 1px solid rgba(255,255,255,0.5); }
+
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 24px 0 0; }
+    .footer-bottom {
+      background: #080808;
+      padding: 14px 24px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ── FLOATING MOBILE CTA ── */
+    .float-cta {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      background: var(--red);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(200,16,46,0.4), 0 16px 32px rgba(200,16,46,0.2);
+      transition: background 0.15s, transform 0.15s, opacity 0.25s;
+      white-space: nowrap;
+    }
+    .float-cta:hover { background: var(--red-dark); }
+    .float-cta:active { transform: translateX(-50%) scale(0.97); }
+    .float-cta.hidden { opacity: 0; pointer-events: none; }
+
+    @media (max-width: 640px) { .float-cta { display: block; } }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 300;
+      width: 42px; height: 42px;
+      background: var(--dark);
+      color: white;
+      border: none; border-radius: 8px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      box-shadow: var(--shadow-elevated);
+      transition: opacity 0.25s, transform 0.15s, background 0.15s;
+    }
+    .back-top.visible { opacity: 1; pointer-events: all; }
+    .back-top:hover { background: var(--red); transform: translateY(-2px); }
+    .back-top:active { transform: translateY(0); }
+    .back-top:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+    @media (max-width: 480px) {
+      .section, .section-sm { padding: 44px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announce-bar">
+  <strong>2026 Memberships Available</strong> — Limited openings remaining.
+  <a href="#memberships">View packages →</a>
+</div>
+
+<!-- Navigation -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">FESCUE'S <span>EDGE</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#course" data-section="course">The Course</a></li>
+      <li><a href="#rates" data-section="rates">Rates</a></li>
+      <li><a href="#memberships" data-section="memberships">Memberships</a></li>
+      <li><a href="#leagues" data-section="leagues">Leagues</a></li>
+      <li><a href="#banquets" data-section="banquets">Events</a></li>
+      <li><a href="#contact" data-section="contact">Contact</a></li>
+      <li><a href="https://www.chronogolf.com/club/fescues-edge-golf-club#" target="_blank" rel="noopener" class="nav-cta">Book Tee Time</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#course">The Course</a>
+    <a href="#rates">Rates</a>
+    <a href="#memberships">Memberships</a>
+    <a href="#leagues">Leagues</a>
+    <a href="#banquets">Banquets & Events</a>
+    <a href="#junior-camps">Junior Camps</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.chronogolf.com/club/fescues-edge-golf-club#" target="_blank" rel="noopener" style="color:var(--red);font-weight:700;margin-top:4px;">⛳ Book Tee Time</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div>
+    <div class="hero-badge">Scotland, Ontario · 5 min from Brantford</div>
+    <h1>Fescue's Edge<br>Golf Club</h1>
+    <p>A championship course for every skill level — with five tee blocks, a driving range, restaurant, and full event facilities.</p>
+    <div class="hero-actions">
+      <a href="https://www.chronogolf.com/club/fescues-edge-golf-club#" target="_blank" rel="noopener" class="btn-primary">⛳ Book a Tee Time</a>
+      <a href="#rates" class="btn-secondary">View Rates</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item fade-up">
+      <div class="stat-number">18</div>
+      <div class="stat-label">Holes</div>
+    </div>
+    <div class="stat-item fade-up fade-up-delay-1">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Tee Blocks</div>
+    </div>
+    <div class="stat-item fade-up fade-up-delay-2">
+      <div class="stat-number">~5</div>
+      <div class="stat-label">Min from Brantford</div>
+    </div>
+    <div class="stat-item fade-up fade-up-delay-3">
+      <div class="stat-number">150</div>
+      <div class="stat-label">Max Memberships</div>
+    </div>
+  </div>
+</div>
+
+<!-- Season Status Strip -->
+<div class="season-strip">
+  <div class="season-strip-inner">
+    <div class="season-item">
+      <span class="season-dot"></span>
+      <span><strong>Course</strong> — Open daily, online booking available</span>
+    </div>
+    <div class="season-item">
+      <span class="season-dot yellow"></span>
+      <span><strong>Driving Range</strong> — Opens April 10th · Mon until 6:30pm</span>
+    </div>
+    <div class="season-item">
+      <span class="season-dot"></span>
+      <span><strong>Carts</strong> — Available from March 29th</span>
+    </div>
+  </div>
+</div>
+
+<!-- Course Section -->
+<section class="section" id="course">
+  <div class="two-col">
+    <div class="fade-up">
+      <div class="section-label">The Course</div>
+      <h2 class="section-title">Championship Golf<br>For Every Skill Level</h2>
+      <p class="section-sub">Fescue's Edge is a championship 18-hole course just outside Brantford, crafted to challenge and reward golfers of every ability.</p>
+      <ul class="checklist">
+        <li>Five tee blocks — from beginner to scratch</li>
+        <li>Beautifully maintained fairways and greens</li>
+        <li>Full-service driving range (opens April 10th)</li>
+        <li>Cart rentals available from March 29th</li>
+        <li>Online tee time booking available 24/7</li>
+        <li>Competitive and social league play</li>
+        <li>Junior golf camps running all summer</li>
+      </ul>
+      <div style="margin-top: 28px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="https://www.chronogolf.com/club/fescues-edge-golf-club#" target="_blank" rel="noopener" class="btn-primary">Book Online</a>
+        <a href="tel:5194842200" class="btn-outline">📞 (519) 484-2200</a>
+      </div>
+    </div>
+    <div class="img-side img-wrap fade-up fade-up-delay-2">
+      <img src="https://placehold.co/720x440/1a4d20/ffffff?text=Golf+Course" alt="Fescue's Edge Golf Course" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<div class="gray-bg">
+  <div class="section-sm">
+    <div style="text-align:center; margin-bottom:36px;" class="fade-up">
+      <div class="section-label" style="justify-content:center;">What We Offer</div>
+      <h2 class="section-title">Everything at the Course</h2>
+    </div>
+    <div class="services-grid">
+      <a href="#course" class="service-card fade-up">
+        <div class="service-icon">⛳</div>
+        <h3>Golf Course</h3>
+        <p>Championship 18-hole with five tee blocks. Open daily with online and phone booking.</p>
+      </a>
+      <a href="#rates" class="service-card fade-up fade-up-delay-1">
+        <div class="service-icon">🏌️</div>
+        <h3>Driving Range</h3>
+        <p>Full range to warm up or sharpen your game. Opens April 10th, 2026.</p>
+      </a>
+      <a href="#memberships" class="service-card fade-up fade-up-delay-2">
+        <div class="service-icon">🪪</div>
+        <h3>Memberships</h3>
+        <p>Individual and couple packages for 2026. Limited to 150 total — early bird discounts available.</p>
+      </a>
+      <a href="#banquets" class="service-card fade-up fade-up-delay-3">
+        <div class="service-icon">🥂</div>
+        <h3>Banquets & Weddings</h3>
+        <p>Elegant hall with panoramic course views. Ideal for weddings, corporate events, and celebrations.</p>
+      </a>
+      <a href="https://www.fescuesedge.com/restaurant" class="service-card fade-up fade-up-delay-4">
+        <div class="service-icon">🍽️</div>
+        <h3>Restaurant & Bar</h3>
+        <p>Full dining with a patio and fully licensed bar. Great for post-round meals and group outings.</p>
+      </a>
+      <a href="#junior-camps" class="service-card fade-up fade-up-delay-5">
+        <div class="service-icon">🧒</div>
+        <h3>Junior Camps</h3>
+        <p>Three summer sessions in 2026, Mon–Thu, 9am–3pm. Lunch included. Ages 8–16.</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Rates -->
+<section class="section" id="rates">
+  <div class="fade-up">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">2025 Green Fees</h2>
+    <p class="section-sub">All rates include HST. Senior discounts apply Monday–Friday. Juniors 16 and under get reduced rates every day.</p>
+  </div>
+
+  <div class="rates-wrap fade-up fade-up-delay-1">
+    <div class="rates-tabs">
+      <button class="rate-tab active" onclick="switchTab('green-fees', this)">Green Fees</button>
+      <button class="rate-tab" onclick="switchTab('membership-fees', this)">Memberships</button>
+      <button class="rate-tab" onclick="switchTab('pre-packs', this)">Pre-Packs</button>
+    </div>
+
+    <div class="rate-panel active" id="green-fees">
+      <table>
+        <thead>
+          <tr>
+            <th>Rate Type</th>
+            <th>9 Holes</th>
+            <th>18 Holes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Weekday</td><td>$27</td><td>$39</td></tr>
+          <tr><td>Weekday with Cart</td><td>$42</td><td>$64</td></tr>
+          <tr><td>Weekend</td><td>$28</td><td>$40</td></tr>
+          <tr><td>Senior (Mon–Fri)</td><td>$25</td><td>$38</td></tr>
+          <tr><td>Senior with Cart (Mon–Fri)</td><td>$38</td><td>$60</td></tr>
+          <tr><td>Junior (16 &amp; Under, daily)</td><td>$20</td><td>$35</td></tr>
+          <tr><td>League Rate</td><td>$25</td><td>$38</td></tr>
+          <tr><td>League Rate with Cart</td><td>$38</td><td>$60</td></tr>
+        </tbody>
+      </table>
+      <div class="rates-note">All rates include tax. Carts available from March 29th.</div>
+    </div>
+
+    <div class="rate-panel" id="membership-fees">
+      <table>
+        <thead>
+          <tr><th>Membership</th><th colspan="2">2026 Price (+ HST)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Individual – 7 Day</td><td colspan="2">$1,450</td></tr>
+          <tr><td>Individual – 5 Day</td><td colspan="2">$1,100</td></tr>
+          <tr><td>Couple – 7 Day</td><td colspan="2">$2,300</td></tr>
+          <tr><td>Couple – 5 Day</td><td colspan="2">$1,900</td></tr>
+          <tr><td>Cart Package (Individual)</td><td colspan="2">$800</td></tr>
+          <tr><td>Cart Package (Couple)</td><td colspan="2">$1,200</td></tr>
+          <tr><td>Range Add-On (with membership)</td><td colspan="2">$150</td></tr>
+          <tr><td>Range Standalone</td><td colspan="2">$400</td></tr>
+        </tbody>
+      </table>
+      <div class="rates-note">Early bird: $100 off individual / $200 off couple before Nov 15th. Limited to 150 memberships.</div>
+    </div>
+
+    <div class="rate-panel" id="pre-packs">
+      <table>
+        <thead>
+          <tr><th>Pre-Pack</th><th colspan="2">Info</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pre-Pack Rounds</td>
+            <td colspan="2">Buy rounds in advance for reduced rates</td>
+          </tr>
+          <tr>
+            <td>How to Purchase</td>
+            <td colspan="2">Call the Pro Shop or inquire in person</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="rates-note">Pre-packs must be used within the season. Call (519) 484-2200 for current pack pricing and availability.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Memberships -->
+<div class="gray-bg" id="memberships">
+  <div class="section">
+    <div class="fade-up">
+      <div class="section-label">2026 Season</div>
+      <h2 class="section-title">Membership Packages</h2>
+      <p class="section-sub">Limited to 150 memberships. Pre-existing members have first right of refusal. Act early for the best savings.</p>
+    </div>
+
+    <div style="margin-bottom:28px;" class="fade-up fade-up-delay-1">
+      <div class="alert-card">
+        <strong>Early Bird Discount:</strong> Save $100 on individual or $200 on couple memberships when purchased before November 15th.
+      </div>
+      <div class="alert-card">
+        <strong>Member Perk:</strong> All members receive 5 entries into draws for $100 golf gift cards throughout the season.
+      </div>
+    </div>
+
+    <div class="membership-grid">
+      <div class="membership-card fade-up">
+        <h3>5-Day Individual</h3>
+        <div class="membership-price"><sup>$</sup>1,100</div>
+        <div class="membership-desc">Mon–Fri + HST</div>
+        <hr class="membership-divider" />
+        <ul class="checklist" style="text-align:left;">
+          <li>Unlimited weekday golf</li>
+          <li>League & event eligibility</li>
+          <li>Range add-on available ($150)</li>
+        </ul>
+      </div>
+      <div class="membership-card featured fade-up fade-up-delay-1">
+        <h3>7-Day Individual</h3>
+        <div class="membership-price"><sup>$</sup>1,450</div>
+        <div class="membership-desc">Full week + HST</div>
+        <hr class="membership-divider" />
+        <ul class="checklist" style="text-align:left;">
+          <li>Full 7-day access</li>
+          <li>Weekend rounds included</li>
+          <li>Cart package add-on ($800)</li>
+        </ul>
+      </div>
+      <div class="membership-card fade-up fade-up-delay-2">
+        <h3>7-Day Couple</h3>
+        <div class="membership-price"><sup>$</sup>2,300</div>
+        <div class="membership-desc">Two players, full week + HST</div>
+        <hr class="membership-divider" />
+        <ul class="checklist" style="text-align:left;">
+          <li>Full access for two players</li>
+          <li>Couple cart package ($1,200)</li>
+          <li>Best per-round value</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:32px;" class="fade-up fade-up-delay-3">
+      <a href="tel:5194842200" class="btn-primary">Call to Secure Your Membership</a>
+      <p style="margin-top:12px; font-size:13px; color:var(--gray-500);">Pro Shop: <a href="tel:5194842200" style="color:var(--red); font-weight:600;">(519) 484-2200</a> · <a href="mailto:braun@fescuesedge.com" style="color:var(--red);">braun@fescuesedge.com</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Leagues -->
+<section class="section" id="leagues">
+  <div class="fade-up">
+    <div class="section-label">League Play</div>
+    <h2 class="section-title">Join a League</h2>
+    <p class="section-sub">Fescue's Edge runs competitive and casual leagues throughout the season — a great way to improve your game and meet fellow golfers.</p>
+  </div>
+  <div class="league-grid">
+    <div class="league-card fade-up">
+      <div class="league-num">01</div>
+      <div>
+        <h4>Men's League</h4>
+        <p>Regular competitive play for men of all abilities. League rates apply for tee times and cart rental.</p>
+      </div>
+    </div>
+    <div class="league-card fade-up fade-up-delay-1">
+      <div class="league-num">02</div>
+      <div>
+        <h4>Ladies' League</h4>
+        <p>A welcoming league for women golfers. Competitive play with a strong social element throughout the season.</p>
+      </div>
+    </div>
+    <div class="league-card fade-up fade-up-delay-2">
+      <div class="league-num">03</div>
+      <div>
+        <h4>Mixed League</h4>
+        <p>Open to all — a fun, social format ideal for couples, friends, or anyone looking for relaxed competitive play.</p>
+      </div>
+    </div>
+    <div class="league-card fade-up fade-up-delay-3">
+      <div class="league-num">04</div>
+      <div>
+        <h4>Senior League</h4>
+        <p>Mon–Fri play with senior discounted rates. A great way to stay active and social throughout the week.</p>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;" class="fade-up fade-up-delay-4">
+    <a href="tel:5194842200" class="btn-primary">Inquire About Leagues</a>
+    <a href="https://www.fescuesedge.com/leagues" target="_blank" rel="noopener" class="btn-outline">League Details →</a>
+  </div>
+</section>
+
+<!-- Banquets & Weddings -->
+<div class="gray-bg" id="banquets">
+  <div class="section">
+    <div class="two-col">
+      <div class="img-side img-wrap fade-up">
+        <img src="https://placehold.co/720x440/2C1A1A/ffffff?text=Banquet+Hall" alt="Fescue's Edge Banquet Hall" loading="lazy" />
+      </div>
+      <div class="fade-up fade-up-delay-2">
+        <div class="section-label">Events & Celebrations</div>
+        <h2 class="section-title">Banquets, Weddings<br>& Tournaments</h2>
+        <p class="section-sub">Our banquet hall sits overlooking the course — a stunning backdrop for any occasion, from weddings to corporate outings.</p>
+        <ul class="checklist">
+          <li>Panoramic golf course views</li>
+          <li>Fully licensed bar and full catering</li>
+          <li>Weddings — ceremony and reception</li>
+          <li>Corporate tournaments and team events</li>
+          <li>Charity golf days and group outings</li>
+          <li>Custom event packages on request</li>
+        </ul>
+        <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="mailto:braun@fescuesedge.com" class="btn-primary">Inquire About Events</a>
+          <a href="tel:5194842200" class="btn-outline">📞 (519) 484-2200</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tournament Banner -->
+<section class="section">
+  <div class="tournament-banner fade-up">
+    <div>
+      <h2>Host Your Tournament Here</h2>
+      <p>From charity scrambles to corporate outings and competitive club tournaments — Fescue's Edge has the course, facilities, and staff to make your event exceptional.</p>
+    </div>
+    <div style="flex-shrink:0;">
+      <a href="mailto:braun@fescuesedge.com" class="btn-primary" style="font-size:16px; padding:15px 30px;">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- Junior Camps -->
+<div class="gray-bg" id="junior-camps">
+  <div class="section">
+    <div class="two-col">
+      <div class="fade-up">
+        <div class="section-label">Youth Development</div>
+        <h2 class="section-title">Junior Golf Camps<br>2026 Season</h2>
+        <p class="section-sub">Fun, structured summer camps for young golfers. Four days of professional instruction, on-course play, and good company.</p>
+        <ul class="checklist">
+          <li>Professional on-course instruction</li>
+          <li>Beginner through intermediate skill levels</li>
+          <li>Lunch and snacks included daily</li>
+          <li>Monday to Thursday, 9am – 3pm</li>
+          <li>Ages 8–16 (approx.)</li>
+        </ul>
+        <div style="margin-top:24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'Oswald',sans-serif; font-size:34px; font-weight:700; color:var(--red); line-height:1;">$475</div>
+            <div style="font-size:13px; color:var(--gray-500); margin-top:2px;">+ tax per 4-day session</div>
+          </div>
+          <a href="tel:5194842200" class="btn-primary">Register by Phone</a>
+        </div>
+      </div>
+      <div class="fade-up fade-up-delay-2">
+        <div style="font-family:'Oswald',sans-serif; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--gray-500); margin-bottom:16px;">2026 Session Dates</div>
+        <div class="camp-dates">
+          <div class="camp-date-card">
+            <div class="camp-month">July</div>
+            <div class="camp-date-num">6–9</div>
+            <div class="camp-year">2026</div>
+          </div>
+          <div class="camp-date-card">
+            <div class="camp-month">July</div>
+            <div class="camp-date-num">20–23</div>
+            <div class="camp-year">2026</div>
+          </div>
+          <div class="camp-date-card">
+            <div class="camp-month">Aug</div>
+            <div class="camp-date-num">10–13</div>
+            <div class="camp-year">2026</div>
+          </div>
+        </div>
+        <div style="margin-top:16px; font-size:13.5px; color:var(--gray-500); line-height:1.65;">
+          Call the Pro Shop to register: <a href="tel:5194842200" style="color:var(--red); font-weight:600;">(519) 484-2200</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<section class="section">
+  <div style="text-align:center; margin-bottom:36px;" class="fade-up">
+    <div class="section-label" style="justify-content:center;">What Golfers Say</div>
+    <h2 class="section-title">Reviews</h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Great course, great price. We've been coming out here every summer for years. The staff is always friendly and the greens are in excellent shape.</p>
+      <div class="testimonial-author">Mike T.</div>
+      <div class="testimonial-role">Regular golfer, Brantford</div>
+    </div>
+    <div class="testimonial-card fade-up fade-up-delay-1">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">We held our annual company tournament here and it was perfect. The banquet hall was beautiful and the course played really well. Couldn't ask for more.</p>
+      <div class="testimonial-author">Sandra K.</div>
+      <div class="testimonial-role">Corporate event, 2024</div>
+    </div>
+    <div class="testimonial-card fade-up fade-up-delay-2">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Sent both my kids to junior camp and they loved every day of it. The instructors were patient and they came home talking about golf non-stop. Highly recommend.</p>
+      <div class="testimonial-author">Dave R.</div>
+      <div class="testimonial-role">Junior camp parent</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info fade-up">
+      <h2>Find Us</h2>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Address</strong>
+          Scotland, Ontario<br>5 minutes outside of Brantford
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Phone</strong>
+          <a href="tel:5194842200">(519) 484-2200</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <a href="mailto:braun@fescuesedge.com">braun@fescuesedge.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⛳</div>
+        <div class="contact-item-text">
+          <strong>Tee Times</strong>
+          Book online 24/7 or call the Pro Shop during business hours.
+        </div>
+      </div>
+      <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="https://www.chronogolf.com/club/fescues-edge-golf-club#" target="_blank" rel="noopener" class="btn-primary">Book a Tee Time Online</a>
+        <a href="tel:5194842200" style="display:inline-flex;align-items:center;gap:6px;padding:13px 22px;border-radius:6px;border:1.5px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);font-size:14px;font-weight:600;text-decoration:none;transition:border-color 0.15s,color 0.15s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.5)';this.style.color='white'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.8)'">
+          📞 Call Us
+        </a>
+      </div>
+    </div>
+    <div class="contact-map fade-up fade-up-delay-2">
+      <!-- Scotland, Ontario: ~43.028, -80.385 -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2900.0!2d-80.385!3d43.028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882c56b2c8f5a3b9%3A0x0!2zU2NvdGxhbmQsIE9O!5e0!3m2!1sen!2sca!4v1"
+        width="600"
+        height="340"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Fescue's Edge Golf Club — Scotland, Ontario">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer-main">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">FESCUE'S EDGE</div>
+      <p>A championship golf course in Scotland, Ontario — five minutes from Brantford. Open to all skill levels, all season long.</p>
+      <div style="display:flex; gap:10px; margin-top:4px;">
+        <a href="https://www.fescuesedge.com" target="_blank" rel="noopener" style="font-size:13px; color:var(--red); text-decoration:none; font-weight:600;">fescuesedge.com ↗</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a href="#course">The Course</a>
+      <a href="#rates">Green Fees</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#leagues">Leagues</a>
+      <a href="#junior-camps">Junior Camps</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="tel:5194842200">(519) 484-2200</a>
+      <a href="mailto:braun@fescuesedge.com">braun@fescuesedge.com</a>
+      <a href="#banquets">Banquets & Weddings</a>
+      <a href="https://www.chronogolf.com/club/fescues-edge-golf-club#" target="_blank" rel="noopener">Book Tee Time</a>
+    </div>
+  </div>
+  <hr class="footer-divider" style="max-width:1200px; margin:24px auto 0;" />
+</div>
+<div class="footer-bottom">
+  <p style="max-width:1200px; margin:0 auto;">© 2026 Fescue's Edge Golf Club · Scotland, Ontario · <a href="tel:5194842200">(519) 484-2200</a></p>
+</div>
+
+<!-- Floating Mobile Book CTA -->
+<a href="https://www.chronogolf.com/club/fescues-edge-golf-club#" target="_blank" rel="noopener" class="float-cta" id="float-cta">
+  ⛳ Book Tee Time
+</a>
+
+<!-- Back to Top -->
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<script>
+  // ── Hamburger toggle ──
+  const hamburger = document.getElementById('hamburger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ── Smooth scroll ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  // ── Scroll animations ──
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ── Scroll-spy nav ──
+  const sections = ['course','rates','memberships','leagues','banquets','contact'];
+  const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+  const sectionEls = sections.map(id => document.getElementById(id));
+
+  function updateNav() {
+    const scrollY = window.scrollY + 100;
+    let active = null;
+    sectionEls.forEach((el, i) => {
+      if (el && el.offsetTop <= scrollY) active = sections[i];
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.dataset.section === active);
+    });
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // ── Back to top + floating CTA ──
+  const backTop = document.getElementById('back-top');
+  const floatCta = document.getElementById('float-cta');
+  const heroEl = document.querySelector('.hero');
+
+  function onScroll() {
+    const scrolled = window.scrollY > 300;
+    backTop.classList.toggle('visible', scrolled);
+    if (floatCta) {
+      const heroBottom = heroEl.offsetTop + heroEl.offsetHeight;
+      floatCta.classList.toggle('hidden', window.scrollY < heroBottom - 80);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Tab switching
+  function switchTab(panelId, btn) {
+    document.querySelectorAll('.rate-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.rate-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(panelId).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
